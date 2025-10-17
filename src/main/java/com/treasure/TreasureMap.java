@@ -1,0 +1,9 @@
+package com.treasure;
+
+public class TreasureMap {
+
+    public static void main(String[] args) {
+
+    }
+
+}
