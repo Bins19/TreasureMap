@@ -77,4 +77,26 @@ class AdventurerTest {
         assertEquals(new Position(1, 1), adventurer.getPosition());
     }
 
+    @Test
+    void advance_shouldPickTreasure_whenSteppingOnTreasureCell() {
+        Map map = new Map(3, 3);
+        Treasure treasure = new Treasure(new Position(1, 0), 2);
+        map.getCell(new Position(1, 0)).getElements().add(treasure);
+        Adventurer adventurer = new Adventurer(
+                new Position(1, 1),
+                Orientation.NORTH,
+                new ArrayDeque<>(),
+                "Lara"
+        );
+
+        adventurer.advance(map);
+
+        assertEquals(1, adventurer.getTreasuresCollected());
+        assertEquals(1, treasure.getCount());
+
+        adventurer.advance(map);
+        assertEquals(2, adventurer.getTreasuresCollected());
+        assertEquals(0, treasure.getCount());
+    }
+
 }

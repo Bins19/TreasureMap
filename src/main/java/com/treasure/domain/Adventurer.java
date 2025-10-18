@@ -8,12 +8,14 @@ public class Adventurer {
     private Orientation orientation;
     private Queue<Movement> movements;
     private final String name;
+    private int treasuresCollected;
 
     public Adventurer(Position position, Orientation orientation, Queue<Movement> movements, String name) {
         this.position = position;
         this.orientation = orientation;
         this.movements = movements;
         this.name = name;
+        this.treasuresCollected = 0;
     }
 
     public Position getPosition() {
@@ -30,6 +32,10 @@ public class Adventurer {
 
     public String getName() {
         return name;
+    }
+
+    public int getTreasuresCollected() {
+        return treasuresCollected;
     }
 
     public void turnLeft() {
