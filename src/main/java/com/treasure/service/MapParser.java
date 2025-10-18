@@ -123,7 +123,36 @@ public class MapParser {
     }
 
     public static Map parseFile(String file) {
-        return null;
+        try {
+            java.util.List<String> lines = java.nio.file.Files.readAllLines(java.nio.file.Path.of(file));
+            Map map = null;
+
+            for (String line : lines) {
+                if (line.isBlank()) continue;
+
+                if (line.startsWith("C")) {
+                    map = parseMap(line);
+                } else if (line.startsWith("M")) {
+                    Mountain mountain = parseMountain(line);
+                    map.getCell(mountain.position()).getElements().add(mountain);
+                } else if (line.startsWith("T")) {
+                    Treasure treasure = parseTreasure(line);
+                    map.getCell(treasure.position()).getElements().add(treasure);
+                } else if (line.startsWith("A")) {
+                    Adventurer adventurer = parseAdventurer(line);
+                    map.getAdventurers().add(adventurer);
+                }
+            }
+
+            if (map == null) {
+                throw new IllegalArgumentException("No map line (C - ...) found in file");
+            }
+
+            return map;
+
+        } catch (java.io.IOException e) {
+            throw new RuntimeException("Error reading file: " + file, e);
+        }
     }
 
 }
