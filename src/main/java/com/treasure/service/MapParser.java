@@ -68,7 +68,28 @@ public class MapParser {
     }
 
     public static Treasure parseTreasure(String line) {
-        return null;
+        if (line == null || line.isBlank()) {
+            throw new IllegalArgumentException(treasureParsingErrorMessage);
+        }
+
+        String[] parts = line.trim().split(" - ");
+        if (parts.length != 4 || !parts[0].equals("T")) {
+            throw new IllegalArgumentException(treasureParsingErrorMessage);
+        }
+
+        try {
+            int x = Integer.parseInt(parts[1]);
+            int y = Integer.parseInt(parts[2]);
+            int count = Integer.parseInt(parts[3]);
+
+            if (x < 0 || y < 0 || count <= 0) {
+                throw new NumberFormatException();
+            }
+
+            return new Treasure(new Position(x, y), count);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(treasureParsingErrorMessage);
+        }
     }
 
 }
