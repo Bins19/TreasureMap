@@ -1,14 +1,20 @@
 package com.treasure.service;
 
 import com.treasure.domain.Adventurer;
+import com.treasure.domain.Cell;
 import com.treasure.domain.Map;
 import com.treasure.domain.MapElementType;
 import com.treasure.domain.Mountain;
 import com.treasure.domain.Orientation;
+import com.treasure.domain.Position;
 import com.treasure.domain.Treasure;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+
+import java.net.URISyntaxException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import static com.treasure.service.MapParser.MAP_PARSING_ERROR_MESSAGE;
 import static com.treasure.service.MapParser.MOUNTAIN_PARSING_ERROR_MESSAGE;
@@ -130,6 +136,34 @@ class MapParserTest {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> MapParser.parseAdventurer(line));
         assertEquals(MapParser.ADVENTURER_PARSING_ERROR_MESSAGE, exception.getMessage());
+    }
+
+    @Test
+    void parseFile_shouldCreateFullMap_whenFileIsValid() throws URISyntaxException {
+        Path filePath = Paths.get(getClass().getClassLoader().getResource("map_test.txt").toURI());
+
+        Map map = MapParser.parseFile(filePath.toString());
+
+        assertNotNull(map);
+        assertEquals(3, map.getWidth());
+        assertEquals(4, map.getHeight());
+
+        Cell cellMountain = map.getCell(new Position(1, 0));
+        assertNotNull(cellMountain);
+        assertTrue(cellMountain.getElements().stream()
+                .anyMatch(e -> e.getMapElementType() == MapElementType.MOUNTAIN));
+
+        Cell cellTreasure = map.getCell(new Position(0, 3));
+        assertTrue(cellTreasure.getElements().stream()
+                .anyMatch(e -> e.getMapElementType() == MapElementType.TREASURE
+                        && ((Treasure) e).getCount() == 2));
+
+        assertEquals(1, map.getAdventurers().size());
+        Adventurer adventurer = map.getAdventurers().getFirst();
+        assertEquals(new Position(1, 1), adventurer.getPosition());
+        assertEquals(Orientation.SOUTH, adventurer.getOrientation());
+        assertEquals(9, adventurer.getMovements().size());
+        assertEquals("Lara", adventurer.getName());
     }
 
 }

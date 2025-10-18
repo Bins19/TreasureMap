@@ -122,4 +122,8 @@ public class MapParser {
         return parts;
     }
 
+    public static Map parseFile(String file) {
+        return null;
+    }
+
 }
