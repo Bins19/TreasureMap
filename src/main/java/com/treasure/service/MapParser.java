@@ -1,5 +1,6 @@
 package com.treasure.service;
 
+import com.treasure.domain.Adventurer;
 import com.treasure.domain.Map;
 import com.treasure.domain.Mountain;
 import com.treasure.domain.Position;
@@ -15,6 +16,9 @@ public class MapParser {
 
     public static final String TREASURE_PARSING_ERROR_MESSAGE =
             "The input line for a treasure should be: T - {horizontal axis} - {vertical axis} - {number of treasures}";
+
+    public static final String ADVENTURER_PARSING_ERROR_MESSAGE =
+            "The input line for an adventurer should be: A - {name} - {horizontal axis} - {vertical axis} - {orientation} - {movements}";
 
     private MapParser() {}
 
@@ -70,6 +74,10 @@ public class MapParser {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(TREASURE_PARSING_ERROR_MESSAGE);
         }
+    }
+
+    public static Adventurer parseAdventurer(String line) {
+        return null;
     }
 
     private static String[] checkLineFormat(String line, String symbol, int numberParts, String errorMessage) {

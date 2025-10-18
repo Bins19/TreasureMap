@@ -1,8 +1,10 @@
 package com.treasure.service;
 
+import com.treasure.domain.Adventurer;
 import com.treasure.domain.Map;
 import com.treasure.domain.MapElementType;
 import com.treasure.domain.Mountain;
+import com.treasure.domain.Orientation;
 import com.treasure.domain.Treasure;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -95,6 +97,39 @@ class MapParserTest {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> MapParser.parseTreasure(line));
         assertEquals(TREASURE_PARSING_ERROR_MESSAGE, exception.getMessage());
+    }
+
+    @Test
+    void parseAdventurer_shouldCreateAdventurer_whenInputsAreCorrect() {
+        String line = "A - Indiana - 1 - 1 - S - AADADA";
+        Adventurer adventurer = MapParser.parseAdventurer(line);
+
+        assertNotNull(adventurer);
+        assertEquals(1, adventurer.getPosition().x());
+        assertEquals(1, adventurer.getPosition().y());
+        assertEquals(Orientation.SOUTH, adventurer.getOrientation());
+        assertNotNull(adventurer.getMovements());
+        assertEquals(6, adventurer.getMovements().size());
+        assertEquals("Indiana", adventurer.getName());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "",
+            " ",
+            "A -  -1 - 2 - N - AAD",
+            "A - Lara - -1 - 2 - N - AAD",
+            "A - Lara - 1 - -2 - N - AAD",
+            "A - Lara - 1 - 2 - X - AAD",
+            "A - Lara - 1 - 2 - N - 123",
+            "A - Lara - 1 - 2 - N",
+            "A , Lara , 1 , 2 , N , AAD",
+            "C - 1 - 2 - N - AAD"
+    })
+    void parseAdventurer_shouldThrowException_whenInputsAreIncorrect(String line) {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> MapParser.parseAdventurer(line));
+        assertEquals(MapParser.ADVENTURER_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
 }
