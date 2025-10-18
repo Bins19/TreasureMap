@@ -61,4 +61,20 @@ class AdventurerTest {
         assertEquals(new Position(1, 1), adventurer.getPosition());
     }
 
+    @Test
+    void advance_shouldNotMoveIntoMountain() {
+        Map map = new Map(3, 3);
+        map.getCell(new Position(1, 0)).getElements().add(new Mountain(new Position(1, 0)));
+        Adventurer adventurer = new Adventurer(
+                new Position(1, 1),
+                Orientation.NORTH,
+                new ArrayDeque<>(),
+                "Lara"
+        );
+
+        adventurer.advance(map);
+
+        assertEquals(new Position(1, 1), adventurer.getPosition());
+    }
+
 }
