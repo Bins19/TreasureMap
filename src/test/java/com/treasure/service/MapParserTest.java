@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import static com.treasure.service.MapParser.mapParsingErrorMessage;
-import static com.treasure.service.MapParser.mountainParsingErrorMessage;
-import static com.treasure.service.MapParser.treasureParsingErrorMessage;
+import static com.treasure.service.MapParser.MAP_PARSING_ERROR_MESSAGE;
+import static com.treasure.service.MapParser.MOUNTAIN_PARSING_ERROR_MESSAGE;
+import static com.treasure.service.MapParser.TREASURE_PARSING_ERROR_MESSAGE;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MapParserTest {
@@ -38,7 +38,7 @@ class MapParserTest {
     void parseMap_shouldThrowException_whenInputsAreIncorrect(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                                                           () -> MapParser.parseMap(line));
-        assertEquals(mapParsingErrorMessage, exception.getMessage());
+        assertEquals(MAP_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
     @Test
@@ -65,7 +65,7 @@ class MapParserTest {
     void parseMountain_shouldThrowException_whenInputsAreIncorrect(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> MapParser.parseMountain(line));
-        assertEquals(mountainParsingErrorMessage, exception.getMessage());
+        assertEquals(MOUNTAIN_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
     @Test
@@ -94,7 +94,7 @@ class MapParserTest {
     void parseTreasure_shouldThrowException_whenInputsAreIncorrect(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> MapParser.parseTreasure(line));
-        assertEquals(treasureParsingErrorMessage, exception.getMessage());
+        assertEquals(TREASURE_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
 }

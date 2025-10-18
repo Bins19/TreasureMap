@@ -7,19 +7,19 @@ import com.treasure.domain.Treasure;
 
 public class MapParser {
 
-    public static final String mapParsingErrorMessage =
+    public static final String MAP_PARSING_ERROR_MESSAGE =
             "The input line for a map should be: C - {number of cases in width} - {number of cases in height}";
 
-    public static final String mountainParsingErrorMessage =
+    public static final String MOUNTAIN_PARSING_ERROR_MESSAGE =
             "The input line for a mountain should be: M - {horizontal axis} - {vertical axis}";
 
-    public static final String treasureParsingErrorMessage =
+    public static final String TREASURE_PARSING_ERROR_MESSAGE =
             "The input line for a treasure should be: T - {horizontal axis} - {vertical axis} - {number of treasures}";
 
-    public MapParser() {}
+    private MapParser() {}
 
     public static Map parseMap(String line) {
-        String[] parts = checkLineHasThreeParts(line, "C", mapParsingErrorMessage);
+        String[] parts = checkLineFormat(line, "C", 3, MAP_PARSING_ERROR_MESSAGE);
 
         try {
             int width = Integer.parseInt(parts[1]);
@@ -32,12 +32,12 @@ public class MapParser {
             return new Map(width, height);
 
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(mapParsingErrorMessage);
+            throw new IllegalArgumentException(MAP_PARSING_ERROR_MESSAGE);
         }
     }
 
     public static Mountain parseMountain(String line) {
-        String[] parts = checkLineHasThreeParts(line, "M", mountainParsingErrorMessage);
+        String[] parts = checkLineFormat(line, "M", 3, MOUNTAIN_PARSING_ERROR_MESSAGE);
 
         try {
             int x = Integer.parseInt(parts[1]);
@@ -50,32 +50,12 @@ public class MapParser {
             return new Mountain(new Position(x, y));
 
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(mountainParsingErrorMessage);
+            throw new IllegalArgumentException(MOUNTAIN_PARSING_ERROR_MESSAGE);
         }
-    }
-
-    private static String[] checkLineHasThreeParts(String line, String symbol, String errorMessage) {
-        if(line == null || line.isBlank()) {
-            throw new IllegalArgumentException(errorMessage);
-        }
-
-        String[] parts = line.split(" - ");
-        if(parts.length != 3 || !parts[0].equals(symbol)) {
-            throw new IllegalArgumentException(errorMessage);
-        }
-
-        return parts;
     }
 
     public static Treasure parseTreasure(String line) {
-        if (line == null || line.isBlank()) {
-            throw new IllegalArgumentException(treasureParsingErrorMessage);
-        }
-
-        String[] parts = line.trim().split(" - ");
-        if (parts.length != 4 || !parts[0].equals("T")) {
-            throw new IllegalArgumentException(treasureParsingErrorMessage);
-        }
+        String[] parts = checkLineFormat(line, "T", 4, TREASURE_PARSING_ERROR_MESSAGE);
 
         try {
             int x = Integer.parseInt(parts[1]);
@@ -88,8 +68,21 @@ public class MapParser {
 
             return new Treasure(new Position(x, y), count);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(treasureParsingErrorMessage);
+            throw new IllegalArgumentException(TREASURE_PARSING_ERROR_MESSAGE);
         }
+    }
+
+    private static String[] checkLineFormat(String line, String symbol, int numberParts, String errorMessage) {
+        if(line == null || line.isBlank()) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+
+        String[] parts = line.split(" - ");
+        if(parts.length != numberParts || !parts[0].equals(symbol)) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+
+        return parts;
     }
 
 }
