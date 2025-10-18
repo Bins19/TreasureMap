@@ -2,7 +2,7 @@ package com.treasure.domain;
 
 public interface MapElement {
 
-    Position getPosition();
+    Position position();
     MapElementType getMapElementType();
 
 }

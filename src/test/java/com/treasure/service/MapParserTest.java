@@ -44,8 +44,8 @@ class MapParserTest {
         String line = "M - 3 - 4";
         Mountain mountain = MapParser.parseMountain(line);
         assertNotNull(mountain);
-        assertEquals(3, mountain.getPosition().x());
-        assertEquals(4, mountain.getPosition().y());
+        assertEquals(3, mountain.position().x());
+        assertEquals(4, mountain.position().y());
         assertEquals(MapElementType.MOUNTAIN, mountain.getMapElementType());
     }
 

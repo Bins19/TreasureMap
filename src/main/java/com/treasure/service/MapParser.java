@@ -6,21 +6,16 @@ import com.treasure.domain.Position;
 
 public class MapParser {
 
-    public static String mapParsingErrorMessage =
+    public static final String mapParsingErrorMessage =
             "The input line for a map should be: C - {number of cases in width} - {number of cases in height}";
 
-    public static String mountainParsingErrorMessage =
+    public static final String mountainParsingErrorMessage =
             "The input line for a mountain should be: M - {horizontal axis} - {vertical axis}";
 
-    public static Map parseMap(String line) {
-        if(line.isBlank()) {
-            throw new IllegalArgumentException(mapParsingErrorMessage);
-        }
+    public MapParser() {}
 
-        String[] parts = line.split(" - ");
-        if(parts.length != 3 || !parts[0].equals("C")) {
-            throw new IllegalArgumentException(mapParsingErrorMessage);
-        }
+    public static Map parseMap(String line) {
+        String[] parts = checkLineHasThreeParts(line, "C", mapParsingErrorMessage);
 
         try {
             int width = Integer.parseInt(parts[1]);
@@ -38,14 +33,7 @@ public class MapParser {
     }
 
     public static Mountain parseMountain(String line) {
-        if(line.isBlank()) {
-            throw new IllegalArgumentException(mountainParsingErrorMessage);
-        }
-
-        String[] parts = line.split(" - ");
-        if(parts.length != 3 || !parts[0].equals("M")) {
-            throw new IllegalArgumentException(mountainParsingErrorMessage);
-        }
+        String[] parts = checkLineHasThreeParts(line, "M", mountainParsingErrorMessage);
 
         try {
             int x = Integer.parseInt(parts[1]);
@@ -60,6 +48,19 @@ public class MapParser {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(mountainParsingErrorMessage);
         }
+    }
+
+    private static String[] checkLineHasThreeParts(String line, String symbol, String errorMessage) {
+        if(line == null || line.isBlank()) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+
+        String[] parts = line.split(" - ");
+        if(parts.length != 3 || !parts[0].equals(symbol)) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+
+        return parts;
     }
 
 }
