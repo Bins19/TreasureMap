@@ -3,12 +3,14 @@ package com.treasure.service;
 import com.treasure.domain.Map;
 import com.treasure.domain.MapElementType;
 import com.treasure.domain.Mountain;
+import com.treasure.domain.Treasure;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static com.treasure.service.MapParser.mapParsingErrorMessage;
 import static com.treasure.service.MapParser.mountainParsingErrorMessage;
+import static com.treasure.service.MapParser.treasureParsingErrorMessage;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MapParserTest {
@@ -64,6 +66,35 @@ class MapParserTest {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> MapParser.parseMountain(line));
         assertEquals(mountainParsingErrorMessage, exception.getMessage());
+    }
+
+    @Test
+    void parseTreasure_shouldCreateTreasure_whenInputsAreCorrect() {
+        String line = "T - 0 - 3 - 2";
+        Treasure treasure = MapParser.parseTreasure(line);
+        assertNotNull(treasure);
+        assertEquals(0, treasure.position().x());
+        assertEquals(3, treasure.position().y());
+        assertEquals(MapElementType.TREASURE, treasure.getMapElementType());
+        assertEquals(2, treasure.getCount());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "",
+            " ",
+            "T - 0 - F - 2",
+            "T - 0 - 4 - 0",
+            "T - -4 - -7 - 0",
+            "T - 5 - 3.5 - 1",
+            "T -   2 - 5 - 2",
+            "T , 3 , 4, 3",
+            "M - 3 - 4 - 1"
+    })
+    void parseTreasure_shouldThrowException_whenInputsAreIncorrect(String line) {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> MapParser.parseTreasure(line));
+        assertEquals(treasureParsingErrorMessage, exception.getMessage());
     }
 
 }

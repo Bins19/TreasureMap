@@ -3,6 +3,7 @@ package com.treasure.service;
 import com.treasure.domain.Map;
 import com.treasure.domain.Mountain;
 import com.treasure.domain.Position;
+import com.treasure.domain.Treasure;
 
 public class MapParser {
 
@@ -11,6 +12,9 @@ public class MapParser {
 
     public static final String mountainParsingErrorMessage =
             "The input line for a mountain should be: M - {horizontal axis} - {vertical axis}";
+
+    public static final String treasureParsingErrorMessage =
+            "The input line for a treasure should be: T - {horizontal axis} - {vertical axis} - {number of treasures}";
 
     public MapParser() {}
 
@@ -61,6 +65,10 @@ public class MapParser {
         }
 
         return parts;
+    }
+
+    public static Treasure parseTreasure(String line) {
+        return null;
     }
 
 }
