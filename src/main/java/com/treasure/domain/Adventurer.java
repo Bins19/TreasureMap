@@ -32,8 +32,22 @@ public class Adventurer {
         return name;
     }
 
-    public void turnLeft() {}
+    public void turnLeft() {
+        orientation = switch (orientation) {
+            case NORTH -> Orientation.WEST;
+            case WEST -> Orientation.SOUTH;
+            case SOUTH -> Orientation.EAST;
+            case EAST -> Orientation.NORTH;
+        };
+    }
 
-    public void turnRight() {}
+    public void turnRight() {
+        orientation = switch (orientation) {
+            case NORTH -> Orientation.EAST;
+            case EAST -> Orientation.SOUTH;
+            case SOUTH -> Orientation.WEST;
+            case WEST -> Orientation.NORTH;
+        };
+    }
 
 }
