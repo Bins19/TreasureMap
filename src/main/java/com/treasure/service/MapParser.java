@@ -2,6 +2,7 @@ package com.treasure.service;
 
 import com.treasure.domain.Map;
 import com.treasure.domain.Mountain;
+import com.treasure.domain.Position;
 
 public class MapParser {
 
@@ -37,7 +38,28 @@ public class MapParser {
     }
 
     public static Mountain parseMountain(String line) {
-        return null;
+        if(line.isBlank()) {
+            throw new IllegalArgumentException(mountainParsingErrorMessage);
+        }
+
+        String[] parts = line.split(" - ");
+        if(parts.length != 3 || !parts[0].equals("M")) {
+            throw new IllegalArgumentException(mountainParsingErrorMessage);
+        }
+
+        try {
+            int x = Integer.parseInt(parts[1]);
+            int y = Integer.parseInt(parts[2]);
+
+            if(x < 0 || y < 0) {
+                throw new NumberFormatException();
+            }
+
+            return new Mountain(new Position(x, y));
+
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(mountainParsingErrorMessage);
+        }
     }
 
 }
