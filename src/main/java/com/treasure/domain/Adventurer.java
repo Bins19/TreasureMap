@@ -32,4 +32,8 @@ public class Adventurer {
         return name;
     }
 
+    public void turnLeft() {}
+
+    public void turnRight() {}
+
 }
