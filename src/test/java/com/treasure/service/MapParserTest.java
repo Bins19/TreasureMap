@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import static com.treasure.service.MapParser.mapParsingErrorMessage;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MapParserTest {
@@ -21,6 +22,7 @@ class MapParserTest {
     @ParameterizedTest
     @ValueSource(strings = {
             "",
+            " ",
             "C - 0 - F",
             "C - -4 - -7",
             "C - 5 - 3.5",
@@ -31,9 +33,7 @@ class MapParserTest {
     void parseMap_shouldThrowException_whenInputsAreIncorrect(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                                                           () -> MapParser.parseMap(line));
-        assertEquals(
-                "The input line for a map should be: C - {number of cases in width} - {number of cases in height}",
-                exception.getMessage());
+        assertEquals(mapParsingErrorMessage, exception.getMessage());
     }
 
 }
