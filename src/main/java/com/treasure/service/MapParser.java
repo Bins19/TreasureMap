@@ -1,11 +1,15 @@
 package com.treasure.service;
 
 import com.treasure.domain.Map;
+import com.treasure.domain.Mountain;
 
 public class MapParser {
 
     public static String mapParsingErrorMessage =
             "The input line for a map should be: C - {number of cases in width} - {number of cases in height}";
+
+    public static String mountainParsingErrorMessage =
+            "The input line for a mountain should be: M - {horizontal axis} - {vertical axis}";
 
     public static Map parseMap(String line) {
         if(line.isBlank()) {
@@ -30,6 +34,10 @@ public class MapParser {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(mapParsingErrorMessage);
         }
+    }
+
+    public static Mountain parseMountain(String line) {
+        return null;
     }
 
 }
