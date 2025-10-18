@@ -23,4 +23,10 @@ public class Treasure implements MapElement {
     public int getCount() {
         return count;
     }
+
+    public void treasureCollected() {
+        if(this.count > 0) {
+            this.count--;
+        }
+    }
 }

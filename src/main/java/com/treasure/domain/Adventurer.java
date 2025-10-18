@@ -64,19 +64,29 @@ public class Adventurer {
             case WEST -> new Position(position.x() - 1, position.y());
         };
 
-        if (next.x() < 0 || next.x() >= map.getWidth()
-                || next.y() < 0 || next.y() >= map.getHeight()) {
-            return;
+        if (next.x() >= 0 && next.x() < map.getWidth()
+                && next.y() >= 0 && next.y() < map.getHeight()) {
+
+            Cell nextCell = map.getCell(next);
+
+            boolean hasMountain = nextCell.getElements().stream()
+                    .anyMatch(e -> e.getMapElementType() == MapElementType.MOUNTAIN);
+
+            if (!hasMountain) {
+                position = next;
+            }
         }
 
-        Cell nextCell = map.getCell(next);
-        boolean hasMountain = nextCell.getElements().stream()
-                .anyMatch(e -> e.getMapElementType() == MapElementType.MOUNTAIN);
-        if (hasMountain) {
-            return;
-        }
-
-        position = next;
+        Cell currentCell = map.getCell(position);
+        currentCell.getElements().stream()
+            .filter(e -> e.getMapElementType() == MapElementType.TREASURE)
+            .map(e -> (Treasure) e)
+            .filter(t -> t.getCount() > 0)
+            .findFirst()
+            .ifPresent(t -> {
+                t.treasureCollected();
+                treasuresCollected++;
+            });
     }
 
 }
