@@ -50,6 +50,18 @@ public class Adventurer {
         };
     }
 
-    public void advance(Map map) {}
+    public void advance(Map map) {
+        Position next = switch (orientation) {
+            case NORTH -> new Position(position.x(), position.y() - 1);
+            case SOUTH -> new Position(position.x(), position.y() + 1);
+            case EAST -> new Position(position.x() + 1, position.y());
+            case WEST -> new Position(position.x() - 1, position.y());
+        };
+
+        if (next.x() >= 0 && next.x() < map.getWidth()
+                && next.y() >= 0 && next.y() < map.getHeight()) {
+            position = next;
+        }
+    }
 
 }
