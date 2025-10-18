@@ -50,4 +50,6 @@ public class Adventurer {
         };
     }
 
+    public void advance(Map map) {}
+
 }

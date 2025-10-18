@@ -34,4 +34,31 @@ class AdventurerTest {
         assertEquals(Orientation.WEST, adventurer.getOrientation());
     }
 
+
+    @Test
+    void advance() {
+        Map map = new Map(3, 3);
+        Adventurer adventurer = new Adventurer(
+                new Position(1, 1),
+                Orientation.NORTH,
+                new ArrayDeque<>(),
+                "Lara"
+        );
+
+        adventurer.advance(map);
+        assertEquals(new Position(1, 0), adventurer.getPosition());
+
+        adventurer.turnRight();
+        adventurer.advance(map);
+        assertEquals(new Position(2, 0), adventurer.getPosition());
+
+        adventurer.turnRight();
+        adventurer.advance(map);
+        assertEquals(new Position(2, 1), adventurer.getPosition());
+
+        adventurer.turnRight();
+        adventurer.advance(map);
+        assertEquals(new Position(1, 1), adventurer.getPosition());
+    }
+
 }
