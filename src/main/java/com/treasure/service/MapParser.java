@@ -3,8 +3,13 @@ package com.treasure.service;
 import com.treasure.domain.Adventurer;
 import com.treasure.domain.Map;
 import com.treasure.domain.Mountain;
+import com.treasure.domain.Movement;
+import com.treasure.domain.Orientation;
 import com.treasure.domain.Position;
 import com.treasure.domain.Treasure;
+
+import java.util.ArrayDeque;
+import java.util.Queue;
 
 public class MapParser {
 
@@ -77,7 +82,31 @@ public class MapParser {
     }
 
     public static Adventurer parseAdventurer(String line) {
-        return null;
+        String[] parts = checkLineFormat(line, "A", 6, ADVENTURER_PARSING_ERROR_MESSAGE);
+
+        try {
+            int x = Integer.parseInt(parts[2]);
+            int y = Integer.parseInt(parts[3]);
+            String orientationValue = parts[4];
+            String movementsStr = parts[5];
+            String name = parts[1];
+
+            if (name.isEmpty() || x < 0 || y < 0 || movementsStr.isEmpty()) {
+                throw new NumberFormatException();
+            }
+
+            Orientation orientation = Orientation.parse(orientationValue);
+
+            Queue<Movement> movements = new ArrayDeque<>();
+            for (char c : movementsStr.toCharArray()) {
+                movements.add(Movement.parse(c));
+            }
+
+            return new Adventurer(new Position(x, y), orientation, movements, name);
+
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(ADVENTURER_PARSING_ERROR_MESSAGE);
+        }
     }
 
     private static String[] checkLineFormat(String line, String symbol, int numberParts, String errorMessage) {
