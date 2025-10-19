@@ -72,7 +72,10 @@ public class Adventurer {
             boolean hasMountain = nextCell.getElements().stream()
                     .anyMatch(e -> e.getMapElementType() == MapElementType.MOUNTAIN);
 
-            if (!hasMountain) {
+            boolean occupiedByAdventurer = map.getAdventurers().stream()
+                    .anyMatch(a -> a != this && a.getPosition().equals(next));
+
+            if (!hasMountain && !occupiedByAdventurer) {
                 position = next;
             }
         }
