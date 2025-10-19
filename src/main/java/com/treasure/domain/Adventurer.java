@@ -6,7 +6,7 @@ public class Adventurer {
 
     private Position position;
     private Orientation orientation;
-    private Queue<Movement> movements;
+    private final Queue<Movement> movements;
     private final String name;
     private int treasuresCollected;
 
@@ -57,39 +57,31 @@ public class Adventurer {
     }
 
     public void advance(Map map) {
-        Position next = switch (orientation) {
+        Position nextPosition = switch (orientation) {
             case NORTH -> new Position(position.x(), position.y() - 1);
             case SOUTH -> new Position(position.x(), position.y() + 1);
             case EAST -> new Position(position.x() + 1, position.y());
             case WEST -> new Position(position.x() - 1, position.y());
         };
 
-        if (next.x() >= 0 && next.x() < map.getWidth()
-                && next.y() >= 0 && next.y() < map.getHeight()) {
+        if (nextPosition.x() >= 0 && nextPosition.x() < map.getWidth()
+                && nextPosition.y() >= 0 && nextPosition.y() < map.getHeight()) {
+            Cell nextCell = map.getCell(nextPosition);
 
-            Cell nextCell = map.getCell(next);
+            boolean hasMountain = nextCell.hasMountain();
 
-            boolean hasMountain = nextCell.getElements().stream()
-                    .anyMatch(e -> e.getMapElementType() == MapElementType.MOUNTAIN);
-
-            boolean occupiedByAdventurer = map.getAdventurers().stream()
-                    .anyMatch(a -> a != this && a.getPosition().equals(next));
+            boolean occupiedByAdventurer = map.hasAdventurer(this.name, nextPosition);
 
             if (!hasMountain && !occupiedByAdventurer) {
-                position = next;
+                position = nextPosition;
             }
         }
 
         Cell currentCell = map.getCell(position);
-        currentCell.getElements().stream()
-            .filter(e -> e.getMapElementType() == MapElementType.TREASURE)
-            .map(e -> (Treasure) e)
-            .filter(t -> t.getCount() > 0)
-            .findFirst()
-            .ifPresent(t -> {
-                t.treasureCollected();
-                treasuresCollected++;
-            });
+        currentCell.getTreasure().ifPresent(treasure -> {
+            treasure.treasureCollected();
+            treasuresCollected++;
+        });
     }
 
 }

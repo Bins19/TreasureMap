@@ -40,11 +40,17 @@ public class Map {
 
     public Cell getCell(Position position) {
         return cells.stream()
-                .filter(cell -> cell.getPosition().equals(position))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(
-                        String.format("No cell found at position(%d, %d)", position.x(), position.y())
-                ));
+                    .filter(cell -> cell.getPosition().equals(position))
+                    .findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            String.format("No cell found at position(%d, %d)", position.x(), position.y())
+                    ));
+    }
+
+    public boolean hasAdventurer(String adventurerName, Position position) {
+        return this.adventurers.stream()
+                               .anyMatch(adventurer -> !adventurerName.equals(adventurer.getName()) &&
+                                         adventurer.getPosition().equals(position));
     }
 
 }

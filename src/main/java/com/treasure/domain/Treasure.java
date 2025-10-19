@@ -29,4 +29,5 @@ public class Treasure implements MapElement {
             this.count--;
         }
     }
+
 }
