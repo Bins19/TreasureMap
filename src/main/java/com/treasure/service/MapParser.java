@@ -8,7 +8,10 @@ import com.treasure.domain.Orientation;
 import com.treasure.domain.Position;
 import com.treasure.domain.Treasure;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayDeque;
+import java.util.List;
 import java.util.Queue;
 
 public class MapParser {
@@ -25,9 +28,7 @@ public class MapParser {
     public static final String ADVENTURER_PARSING_ERROR_MESSAGE =
             "The input line for an adventurer should be: A - {name} - {horizontal axis} - {vertical axis} - {orientation} - {movements}";
 
-    private MapParser() {}
-
-    public static Map parseMap(String line) {
+    public Map parseMap(String line) {
         String[] parts = checkLineFormat(line, "C", 3, MAP_PARSING_ERROR_MESSAGE);
 
         try {
@@ -45,7 +46,7 @@ public class MapParser {
         }
     }
 
-    public static Mountain parseMountain(String line) {
+    public Mountain parseMountain(String line) {
         String[] parts = checkLineFormat(line, "M", 3, MOUNTAIN_PARSING_ERROR_MESSAGE);
 
         try {
@@ -63,7 +64,7 @@ public class MapParser {
         }
     }
 
-    public static Treasure parseTreasure(String line) {
+    public Treasure parseTreasure(String line) {
         String[] parts = checkLineFormat(line, "T", 4, TREASURE_PARSING_ERROR_MESSAGE);
 
         try {
@@ -81,7 +82,7 @@ public class MapParser {
         }
     }
 
-    public static Adventurer parseAdventurer(String line) {
+    public Adventurer parseAdventurer(String line) {
         String[] parts = checkLineFormat(line, "A", 6, ADVENTURER_PARSING_ERROR_MESSAGE);
 
         try {
@@ -109,7 +110,7 @@ public class MapParser {
         }
     }
 
-    private static String[] checkLineFormat(String line, String symbol, int numberParts, String errorMessage) {
+    private String[] checkLineFormat(String line, String symbol, int numberParts, String errorMessage) {
         if(line == null || line.isBlank()) {
             throw new IllegalArgumentException(errorMessage);
         }
@@ -122,9 +123,9 @@ public class MapParser {
         return parts;
     }
 
-    public static Map parseFile(String file) {
+    public Map parseFile(String file) {
         try {
-            java.util.List<String> lines = java.nio.file.Files.readAllLines(java.nio.file.Path.of(file));
+            List<String> lines = Files.readAllLines(Path.of(file));
             Map map = null;
 
             for (String line : lines) {

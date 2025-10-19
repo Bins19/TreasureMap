@@ -23,10 +23,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class MapParserTest {
 
+    MapParser mapParser = new MapParser();
+
     @Test
     void parseMap_shouldCreateMap_whenInputsAreCorrect() {
         String line = "C - 3 - 4";
-        Map map = MapParser.parseMap(line);
+        Map map = mapParser.parseMap(line);
         assertNotNull(map);
         assertEquals(3, map.getWidth());
         assertEquals(4, map.getHeight());
@@ -45,14 +47,14 @@ class MapParserTest {
     })
     void parseMap_shouldThrowException_whenInputsAreIncorrect(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-                                                          () -> MapParser.parseMap(line));
+                                                          () -> mapParser.parseMap(line));
         assertEquals(MAP_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
     @Test
     void parseMountain_shouldCreateMountain_whenInputsAreCorrect() {
         String line = "M - 3 - 4";
-        Mountain mountain = MapParser.parseMountain(line);
+        Mountain mountain = mapParser.parseMountain(line);
         assertNotNull(mountain);
         assertEquals(3, mountain.position().x());
         assertEquals(4, mountain.position().y());
@@ -72,14 +74,14 @@ class MapParserTest {
     })
     void parseMountain_shouldThrowException_whenInputsAreIncorrect(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-                () -> MapParser.parseMountain(line));
+                () -> mapParser.parseMountain(line));
         assertEquals(MOUNTAIN_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
     @Test
     void parseTreasure_shouldCreateTreasure_whenInputsAreCorrect() {
         String line = "T - 0 - 3 - 2";
-        Treasure treasure = MapParser.parseTreasure(line);
+        Treasure treasure = mapParser.parseTreasure(line);
         assertNotNull(treasure);
         assertEquals(0, treasure.position().x());
         assertEquals(3, treasure.position().y());
@@ -101,14 +103,14 @@ class MapParserTest {
     })
     void parseTreasure_shouldThrowException_whenInputsAreIncorrect(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-                () -> MapParser.parseTreasure(line));
+                () -> mapParser.parseTreasure(line));
         assertEquals(TREASURE_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
     @Test
     void parseAdventurer_shouldCreateAdventurer_whenInputsAreCorrect() {
         String line = "A - Indiana - 1 - 1 - S - AADADA";
-        Adventurer adventurer = MapParser.parseAdventurer(line);
+        Adventurer adventurer = mapParser.parseAdventurer(line);
 
         assertNotNull(adventurer);
         assertEquals(1, adventurer.getPosition().x());
@@ -134,7 +136,7 @@ class MapParserTest {
     })
     void parseAdventurer_shouldThrowException_whenInputsAreIncorrect(String line) {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-                () -> MapParser.parseAdventurer(line));
+                () -> mapParser.parseAdventurer(line));
         assertEquals(MapParser.ADVENTURER_PARSING_ERROR_MESSAGE, exception.getMessage());
     }
 
@@ -142,7 +144,7 @@ class MapParserTest {
     void parseFile_shouldCreateFullMap_whenFileIsValid() throws URISyntaxException {
         Path filePath = Paths.get(getClass().getClassLoader().getResource("map_test.txt").toURI());
 
-        Map map = MapParser.parseFile(filePath.toString());
+        Map map = mapParser.parseFile(filePath.toString());
 
         assertNotNull(map);
         assertEquals(3, map.getWidth());

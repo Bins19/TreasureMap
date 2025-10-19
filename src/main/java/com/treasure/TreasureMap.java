@@ -19,7 +19,8 @@ public class TreasureMap {
         String outputFile = args[1];
 
         try {
-            Map map = MapParser.parseFile(inputFile);
+            MapParser mapParser = new MapParser();
+            Map map = mapParser.parseFile(inputFile);
 
             MapSimulator simulator = new MapSimulator();
             simulator.run(map);
